@@ -119,191 +119,50 @@
 </section>
 
    {{-- Solusi --}}
-<section class="fs-solusi" id="solusi-forstaff">
-    <div class="fs-home-container">
+@if ($hrSolutions->isNotEmpty())
+    <section class="fs-solusi" id="solusi-forstaff">
+        <div class="fs-home-container">
+            <div class="fs-solusi-box">
 
-        <div class="fs-solusi-box">
+                <h2>
+                    Solusi Lengkap untuk Operasional HR Anda
+                </h2>
 
-            <h2>
-                Solusi Lengkap untuk Operasional HR Anda
-            </h2>
+                <div class="fs-solusi-grid">
+                    @foreach ($hrSolutions as $solution)
+                        <div class="fs-solusi-card">
 
+                            <div class="fs-icon" aria-hidden="true">
+                                @if (filled($solution->icon_path))
+                                    <img
+                                        src="{{ \App\Support\IconLibrary::imageUrl($solution->icon_path) }}"
+                                        alt=""
+                                        width="38"
+                                        height="38"
+                                        loading="lazy"
+                                        style="display: block; width: 38px; height: 38px; object-fit: contain;"
+                                    >
+                                @else
+                                    {!! \App\Support\IconLibrary::svg($solution->icon_key) !!}
+                                @endif
+                            </div>
 
-            <div class="fs-solusi-grid">
+                            <span>{{ $solution->name }}</span>
 
-                {{-- Manajemen Staff --}}
-                <div class="fs-solusi-card">
-
-                    <div class="fs-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-                            <circle cx="12" cy="10" r="5"></circle>
-                            <circle cx="23" cy="11" r="4"></circle>
-
-                            <path d="M3 28c0-6 4-10 9-10s9 4 9 10"></path>
-
-                            <path d="M20 19c5-.2 9 3 9 9"></path>
-                        </svg>
-                    </div>
-
-                    <span>
-                        Manajemen Staff
-                    </span>
-
+                        </div>
+                    @endforeach
                 </div>
 
-
-                {{-- Absensi --}}
-                <div class="fs-solusi-card">
-
-                    <div class="fs-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-
-                            <rect
-                                x="5"
-                                y="6"
-                                width="22"
-                                height="23"
-                                rx="2"
-                            ></rect>
-
-                            <path d="M10 3v6M22 3v6M5 12h22"></path>
-
-                            <path d="m10 20 4 4 8-9"></path>
-
-                        </svg>
-                    </div>
-
-                    <span>
-                        Absensi
-                    </span>
-
-                </div>
-
-
-                {{-- Cuti & Izin --}}
-                <div class="fs-solusi-card">
-
-                    <div class="fs-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-
-                            <rect
-                                x="5"
-                                y="6"
-                                width="22"
-                                height="23"
-                                rx="2"
-                            ></rect>
-
-                            <path d="M10 3v6M22 3v6M5 12h22"></path>
-
-                            <path d="M10 18h5M10 23h9"></path>
-
-                        </svg>
-                    </div>
-
-                    <span>
-                        Cuti &amp; Izin
-                    </span>
-
-                </div>
-
-
-                {{-- Lembur --}}
-                <div class="fs-solusi-card">
-
-                    <div class="fs-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-
-                            <circle
-                                cx="16"
-                                cy="16"
-                                r="12"
-                            ></circle>
-
-                            <path d="M16 9v8l6 3"></path>
-
-                        </svg>
-                    </div>
-
-                    <span>
-                        Lembur
-                    </span>
-
-                </div>
-
-
-                {{-- Reimburse --}}
-                <div class="fs-solusi-card">
-
-                    <div class="fs-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-
-                            <rect
-                                x="6"
-                                y="4"
-                                width="20"
-                                height="24"
-                                rx="2"
-                            ></rect>
-
-                            <path d="M11 10h10M11 15h7M11 20h5"></path>
-
-                            <path d="M22 18v7M18.5 21.5h7"></path>
-
-                        </svg>
-                    </div>
-
-                    <span>
-                        Reimburse
-                    </span>
-
-                </div>
-
-
-                {{-- Slip Gaji --}}
-                <div class="fs-solusi-card">
-
-                    <div class="fs-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-
-                            <rect
-                                x="4"
-                                y="6"
-                                width="24"
-                                height="21"
-                                rx="3"
-                            ></rect>
-
-                            <path d="M4 12h24"></path>
-
-                            <path d="M18 18h7"></path>
-
-                            <path d="M21.5 15v6"></path>
-
-                        </svg>
-                    </div>
-
-                    <span>
-                        Slip Gaji
-                    </span>
-
+                <div class="fs-feature-more">
+                    <a href="{{ url('/fitur') }}">
+                        Lihat Semua Fitur →
+                    </a>
                 </div>
 
             </div>
-
-
-            <div class="fs-feature-more">
-
-                <a href="{{ url('/fitur') }}">
-                    Lihat Semua Fitur →
-                </a>
-
-            </div>
-
         </div>
-
-    </div>
-</section>
+    </section>
+@endif
 
     {{-- Tentang Forstaff --}}
     <section class="fs-about-preview">

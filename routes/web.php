@@ -1,9 +1,20 @@
 <?php
 
+use App\Models\HrSolution;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama
-Route::view('/', 'pages.home')->name('home');
+Route::get('/', function () {
+    $hrSolutions = HrSolution::query()
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.home', [
+        'hrSolutions' => $hrSolutions,
+    ]);
+})->name('home');
 
 Route::view('/tentang-kami', 'pages.about')->name('about');
 
@@ -11,7 +22,8 @@ Route::view('/fitur', 'pages.fitur')->name('features');
 
 Route::view('/harga', 'pages.harga')->name('pricing');
 
-Route::view('/portofolio', 'pages.portofolio')->name('portfolio.index');
+Route::view('/portofolio', 'pages.portofolio')
+    ->name('portfolio.index');
 
 Route::view('/kontak', 'pages.kontak')->name('contact');
 

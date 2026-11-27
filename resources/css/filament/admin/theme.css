@@ -1,0 +1,447 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* Warna dasar panel */
+.fi-body {
+    --sidebar-width: 16.25rem;
+    --fs-primary: #0056d8;
+    --fs-primary-hover: #0047b5;
+    --fs-text: #101b46;
+    --fs-muted: #617291;
+    --fs-border: #dce6f7;
+    --fs-shadow: 0 4px 18px rgb(25 74 151 / 6%);
+
+    background: #f3f7ff;
+    color: var(--fs-text);
+}
+
+/* Latar halaman */
+.fi-body .fi-main-ctn {
+    background:
+        radial-gradient(
+            ellipse at right top,
+            rgb(200 221 255 / 65%),
+            transparent 48%
+        ),
+        linear-gradient(135deg, #f8faff, #edf4ff);
+}
+
+/* Topbar dan logo */
+.fi-body .fi-topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--fs-border);
+    box-shadow: none;
+}
+
+.fi-body .fi-logo {
+    color: #09143f;
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+/* Sidebar */
+.fi-body .fi-sidebar {
+    background: linear-gradient(180deg, #fafcff, #f2f7ff);
+    border-inline-end: 1px solid var(--fs-border);
+}
+
+.fi-body .fi-sidebar-group-label {
+    color: #495a79;
+    font-weight: 700;
+}
+
+.fi-body .fi-sidebar-item-btn {
+    min-height: 46px;
+    border-radius: 10px;
+}
+
+.fi-body .fi-sidebar-item-label {
+    color: var(--fs-text);
+    font-weight: 600;
+}
+
+.fi-body .fi-sidebar-item-btn > .fi-icon {
+    color: var(--fs-primary);
+}
+
+.fi-body .fi-sidebar-item-btn:hover {
+    background: #e8f0ff;
+}
+
+.fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: linear-gradient(135deg, #0860d9, #0050c9);
+    box-shadow: 0 3px 10px rgb(25 74 151 / 14%);
+}
+
+.fi-body .fi-sidebar-item.fi-active
+    > .fi-sidebar-item-btn
+    > .fi-sidebar-item-label,
+.fi-body .fi-sidebar-item.fi-active
+    > .fi-sidebar-item-btn
+    > .fi-icon {
+    color: #fff;
+}
+
+.fi-body .fs-sidebar-website {
+    padding: 16px;
+}
+
+.fi-body .fs-sidebar-website > .fi-btn {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Judul halaman */
+.fi-body .fi-header-heading {
+    color: #09143f;
+    font-size: clamp(1.625rem, 2.2vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+/* Kartu section dan tabel */
+.fi-body .fi-section:not(.fi-section-not-contained):not(.fi-aside),
+.fi-body .fi-ta-ctn {
+    background: #fff;
+    border: 1px solid var(--fs-border);
+    border-radius: 16px;
+    box-shadow: var(--fs-shadow);
+}
+
+.fi-body .fi-section > .fi-section-header {
+    background: linear-gradient(90deg, #fff, #f8fbff);
+    border-radius: 15px 15px 0 0;
+    padding: 16px 22px;
+}
+
+.fi-body .fi-section-header-heading {
+    color: var(--fs-text);
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.fi-body .fi-section > .fi-section-header > .fi-icon {
+    color: var(--fs-primary);
+}
+
+.fi-body .fi-section-header-description {
+    color: var(--fs-muted);
+    line-height: 1.55;
+}
+
+.fi-body .fi-section:not(.fi-section-not-contained)
+    > .fi-section-content-ctn {
+    border-color: var(--fs-border);
+}
+
+.fi-body .fi-section label:not(.fi-btn) {
+    color: var(--fs-text);
+    font-weight: 600;
+}
+
+.fi-body .fi-ta-header-cell {
+    background: #f0f5ff;
+    color: var(--fs-text);
+    font-weight: 700;
+}
+
+/* Input */
+.fi-body .fi-input-wrp {
+    border-radius: 9px;
+}
+
+.fi-body .fi-input-wrp:not(.fi-invalid):not(.fi-disabled) {
+    --tw-ring-color: var(--fs-border);
+}
+
+.fi-body .fi-input-wrp:not(.fi-invalid):not(.fi-disabled):focus-within {
+    --tw-ring-color: var(--fs-primary);
+}
+
+/* Tombol */
+.fi-body .fi-btn {
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.fi-body .fi-btn:not(.fi-size-xs):not(.fi-size-sm) {
+    min-height: 42px;
+}
+
+.fi-body .fi-btn.fi-color-primary:not(.fi-outlined):not(label):not([aria-pressed]) {
+    background: var(--fs-primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgb(25 74 151 / 12%);
+}
+
+.fi-body .fi-btn.fi-color-primary:not(.fi-outlined):not(label):not([aria-pressed]):hover:not(.fi-disabled):not([disabled]) {
+    background: var(--fs-primary-hover);
+}
+
+.fi-body .fi-btn.fi-color-primary > .fi-icon {
+    color: inherit;
+}
+
+.fi-body .fi-btn:focus-visible,
+.fi-body .fi-sidebar-item-btn:focus-visible {
+    outline: 2px solid var(--fs-primary);
+    outline-offset: 3px;
+}
+
+.fi-body .fi-toggle.fi-toggle-on.fi-color-primary {
+    background: var(--fs-primary);
+}
+
+/* Choose Icon dan Upload Custom Icon */
+.fi-body :is(.fs-icon-source, .fs-icon-picker) .fi-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--fs-border);
+    background: #fff;
+    color: var(--fs-primary);
+    box-shadow: none;
+}
+
+.fi-body .fs-icon-source {
+    gap: 8px;
+}
+
+.fi-body .fs-icon-source .fi-btn {
+    min-height: 42px;
+    padding: 10px 12px;
+}
+
+.fi-body .fs-icon-source input:checked + label.fi-btn,
+.fi-body .fs-icon-source .fi-btn[aria-pressed='true'] {
+    background: var(--fs-primary);
+    border-color: var(--fs-primary);
+    color: #fff;
+}
+
+/* Kotak pilihan ikon */
+.fi-body .fs-icon-picker {
+    gap: 10px;
+}
+
+.fi-body .fs-icon-picker .fi-fo-toggle-buttons-btn-ctn {
+    min-width: 0;
+}
+
+.fi-body .fs-icon-picker .fi-btn {
+    min-height: 78px;
+    height: 100%;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 6px;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.fi-body .fs-icon-picker .fi-btn > .fi-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--fs-primary);
+}
+
+.fi-body .fs-icon-picker input:checked + label.fi-btn,
+.fi-body .fs-icon-picker .fi-btn[aria-pressed='true'] {
+    background: #e8f1ff;
+    border-color: var(--fs-primary);
+    color: var(--fs-primary);
+    box-shadow: 0 0 0 1px var(--fs-primary);
+}
+
+/* Area upload bawaan Filament */
+.fi-body .fs-image-upload .filepond--root {
+    min-height: 160px;
+    margin-bottom: 0;
+    overflow: hidden;
+    background: #f8fbff;
+    border: 1px dashed #8db5ff;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.fi-body .fs-image-upload .filepond--panel-root {
+    background: transparent;
+}
+
+.fi-body .fs-image-upload .filepond--root:focus-within {
+    outline: 2px solid var(--fs-primary);
+    outline-offset: 3px;
+}
+
+.fi-body .fs-image-upload
+    .filepond--drop-label:not([style*='visibility: hidden']) {
+    min-height: 160px !important;
+}
+
+.fi-body .fs-image-upload .filepond--drop-label label {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.fi-body .fs-upload-symbol svg {
+    display: block;
+    width: 34px;
+    height: 34px;
+    color: var(--fs-primary);
+}
+
+.fi-body .fs-upload-title {
+    display: block;
+    color: var(--fs-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fi-body .fs-upload-formats {
+    display: block;
+    color: var(--fs-muted);
+    font-size: 13px;
+}
+
+.fi-body .fs-image-upload .filepond--label-action {
+    color: var(--fs-primary);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fi-body .fs-image-upload .filepond--root:has(.filepond--item) {
+    border-style: solid;
+    border-color: var(--fs-border);
+}
+
+/* Card Preview */
+.fi-body .fs-preview-card {
+    display: flex;
+    min-height: 170px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px 16px;
+    border: 1px solid #cdddf8;
+    border-radius: 12px;
+    background: #f1f6ff;
+    text-align: center;
+}
+
+.fi-body .fs-preview-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    color: var(--fs-primary);
+}
+
+.fi-body .fs-preview-icon svg,
+.fi-body .fs-preview-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fi-body .fs-preview-placeholder {
+    display: block;
+    width: 48px;
+    height: 48px;
+    color: #98a7c1;
+}
+
+.fi-body .fs-preview-title {
+    color: var(--fs-text);
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.fi-body .fs-preview-help {
+    margin: 12px 0 0;
+    color: var(--fs-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Ikon pada daftar HR Solutions */
+.fi-body .fs-table-icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    background: #edf4ff;
+    color: var(--fs-primary);
+    border-radius: 9px;
+}
+
+.fi-body .fs-table-icon svg,
+.fi-body .fs-table-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Baris tombol bawaan Create dan Edit */
+.fi-body :is(.fi-resource-create-record-page, .fi-resource-edit-record-page)
+    .fi-sc-form .fi-sc-actions {
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid var(--fs-border);
+    border-radius: 14px;
+    box-shadow: var(--fs-shadow);
+}
+
+.fi-body :is(.fi-resource-create-record-page, .fi-resource-edit-record-page)
+    .fi-sc-form .fi-sc-actions .fi-ac {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Tampilan mobile */
+@media (max-width: 639.98px) {
+    .fi-body .fi-logo {
+        font-size: 1.5rem;
+    }
+
+    .fi-body .fi-section > .fi-section-header {
+        padding: 16px;
+    }
+
+    .fi-body .fi-section-header-heading {
+        font-size: 1rem;
+    }
+
+    .fi-body :is(.fi-resource-create-record-page, .fi-resource-edit-record-page)
+        .fi-sc-form .fi-sc-actions {
+        padding: 14px;
+    }
+
+    .fi-body :is(.fi-resource-create-record-page, .fi-resource-edit-record-page)
+        .fi-sc-form .fi-sc-actions .fi-ac > .fi-btn {
+        flex: 1 1 auto;
+    }
+}
