@@ -6,6 +6,7 @@ use App\Filament\Resources\HrSolutions\HrSolutionResource;
 use App\Models\HrSolution;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
+use Filament\Support\Enums\IconPosition;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -21,18 +22,27 @@ class LatestContent extends TableWidget
     {
         return $table
             ->heading('Konten Terbaru')
+            ->extraAttributes([
+                'class' => 'fs-latest-content',
+            ])
             ->query(HrSolution::query())
             ->defaultSort('updated_at', 'desc')
             ->columns([
                 TextColumn::make('name')
                     ->label('Judul Konten')
+                    ->extraAttributes([
+                        'class' => 'fs-latest-title',
+                    ])
                     ->wrap(),
 
                 TextColumn::make('content_type')
                     ->label('Jenis')
                     ->getStateUsing(fn (): string => 'Solusi HR')
                     ->badge()
-                    ->color('primary'),
+                    ->color('primary')
+                    ->extraAttributes([
+                        'class' => 'fs-latest-kind',
+                    ]),
 
                 TextColumn::make('updated_at')
                     ->label('Terakhir Diperbarui')
@@ -41,6 +51,9 @@ class LatestContent extends TableWidget
             ->headerActions([
                 Action::make('viewAll')
                     ->label('Lihat Semua')
+                    ->icon(Heroicon::OutlinedArrowRight)
+                    ->iconPosition(IconPosition::After)
+                    ->color('primary')
                     ->url(HrSolutionResource::getUrl('index'))
                     ->link(),
             ])
@@ -50,6 +63,10 @@ class LatestContent extends TableWidget
                     ->icon(Heroicon::OutlinedPencilSquare)
                     ->iconButton()
                     ->tooltip('Edit konten')
+                    ->color('primary')
+                    ->extraAttributes([
+                        'class' => 'fs-latest-action fs-latest-edit',
+                    ])
                     ->url(
                         fn (HrSolution $record): string =>
                             HrSolutionResource::getUrl(
@@ -64,6 +81,9 @@ class LatestContent extends TableWidget
                     ->iconButton()
                     ->tooltip('Hapus konten')
                     ->color('danger')
+                    ->extraAttributes([
+                        'class' => 'fs-latest-action fs-latest-delete',
+                    ])
                     ->requiresConfirmation(),
             ])
             ->recordActionsColumnLabel('Aksi')
