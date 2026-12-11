@@ -1,6 +1,6 @@
 <x-filament-widgets::widget>
     <x-filament::section
-        class="fs-manage-content"
+        class="fs-manage-content fs-manage-content-compact"
         heading="Kelola Konten Website"
         :icon="\Filament\Support\Icons\Heroicon::OutlinedSquares2x2"
         icon-color="primary"
@@ -14,6 +14,7 @@
                     @else
                         role="link"
                         aria-disabled="true"
+                        title="Pengelolaan {{ $section['title'] }} belum tersedia"
                     @endif
                     @class([
                         'fs-manage-card',
@@ -26,20 +27,8 @@
                         aria-hidden="true"
                     />
 
-                    <span class="fs-manage-text">
-                        <span class="fs-manage-title">
-                            {{ $section['title'] }}
-                        </span>
-
-                        <span class="fs-manage-description">
-                            {{ $section['description'] }}
-                        </span>
-
-                        @if (! $section['url'])
-                            <span class="fs-manage-status">
-                                Belum tersedia
-                            </span>
-                        @endif
+                    <span class="fs-manage-title">
+                        {{ $section['title'] }}
                     </span>
 
                     <x-filament::icon
