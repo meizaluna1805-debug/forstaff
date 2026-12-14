@@ -660,3 +660,54 @@
         padding: 0 16px 16px;
     }
 }
+/* Kelola Konten Website: tampilan ringkas */
+.fi-body .fs-manage-content-compact > .fi-section-header {
+    padding: 16px 20px 12px;
+    border-bottom: 0;
+    box-shadow: none;
+}
+
+/* Hilangkan garis pemisah di bawah judul panel */
+.fi-body .fi-section.fs-manage-content-compact
+    > .fi-section-content-ctn {
+    border-top: 0;
+}
+
+.fi-body .fs-manage-content-compact .fi-section-content {
+    padding: 4px 20px 20px;
+}
+
+/* Kartu kecil berisi ikon, nama halaman, dan panah */
+.fi-body .fs-manage-content-compact .fs-manage-card {
+    grid-template-columns: 28px minmax(0, 1fr) 16px;
+    gap: 12px;
+    min-height: 76px;
+    padding: 14px 16px;
+}
+
+.fi-body .fs-manage-content-compact .fs-manage-icon {
+    width: 26px;
+    height: 26px;
+}
+
+.fi-body .fs-manage-content-compact .fs-manage-title {
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.fi-body .fs-manage-content-compact .fs-manage-arrow {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 639.98px) {
+    .fi-body .fs-manage-content-compact > .fi-section-header {
+        padding: 16px 16px 12px;
+    }
+
+    .fi-body .fs-manage-content-compact .fi-section-content {
+        padding: 4px 16px 16px;
+    }
+}
