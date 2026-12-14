@@ -363,6 +363,32 @@
 
     ];
 
+    $iconMap = [
+    'users' => 'staff',
+    'calendar-days' => 'attendance',
+    'calendar-date-range' => 'leave',
+    'clock' => 'overtime',
+    'document-plus' => 'reimburse',
+    'map-pin' => 'outside-duty',
+    'credit-card' => 'payroll',
+];
+
+$mainFeatures = $mainFeaturesFromDb->map(
+    function ($feature) use ($icons, $iconMap) {
+        $originalIcon = $iconMap[$feature->icon_key] ?? null;
+
+        return [
+            'id' => $feature->slug,
+            'title' => $feature->title,
+            'description' => $feature->description,
+            'image_url' => asset('storage/' . $feature->image_path),
+            'points' => $feature->points ?? [],
+            'icon_html' => $feature->icon_path
+                ? '<img src="' . e(asset('storage/' . $feature->icon_path)) . '" alt="" style="width:24px;height:24px;object-fit:contain;">'
+                : ($icons[$originalIcon] ?? \App\Support\IconLibrary::svg($feature->icon_key)),
+        ];
+    }
+)->all();
 @endphp
 
 
@@ -563,7 +589,7 @@
                                 class="fs-feature-tab-icon"
                                 aria-hidden="true"
                             >
-                                {!! $icons[$feature['icon']] !!}
+                                {!! $feature['icon_html'] !!}
                             </span>
 
 
@@ -625,10 +651,7 @@
                             <div class="fs-feature-preview-image-wrap">
 
                                 <img
-                                    src="{{ asset(
-                                        'images/dashboard/'
-                                        . $feature['image']
-                                    ) }}"
+                                    src="{{ $feature['image_url'] }}"
 
                                     alt="Tampilan fitur {{ $feature['title'] }} pada sistem Forstaff"
 
