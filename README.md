@@ -1,58 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Forstaff
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website company profile dan Back Office Forstaff yang dikembangkan
+selama kegiatan magang di PT Guna Teknologi Nusantara (Red System).
 
-## About Laravel
+## Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 13
+- PHP 8.4
+- Filament 5
+- Livewire 4
+- Bootstrap 5
+- MySQL
+- Vite
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Instalasi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Ekstrak ZIP project dan buka folder Forstaff.
+2. Buat database MySQL baru.
+3. Instal dependensi Composer.
 
-## Learning Laravel
+   ```bash
+   composer install
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+4. Salin `.env.example` menjadi `.env`.
+5. Sesuaikan konfigurasi database pada `.env`.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+   ```env
+   APP_NAME=Forstaff
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=forstaff_handover
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+   Sesuaikan username dan password dengan konfigurasi lokal.
 
-## Agentic Development
+6. Jalankan perintah berikut:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+   ```bash
+   php artisan key:generate
+   php artisan migrate
+   php artisan storage:link
+   npm ci
+   npm run build
+   ```
+
+## Pemulihan Data Konten
+
+Backup data tersedia pada:
+
+`database/forstaff-content.sql`
+
+Import backup menggunakan MySQL atau phpMyAdmin pada database baru
+setelah migration selesai.
+
+Khusus tabel `home_statistics`, kosongkan data default hasil migration
+pada database baru tersebut sebelum import untuk mencegah duplikasi.
+
+Jangan melakukan import pada database yang sedang digunakan tanpa
+membuat backup terlebih dahulu.
+
+## Membuat Akun Admin
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan make:filament-user
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Menjalankan Project
 
-## Contributing
+```bash
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Landing Page: http://localhost:8000
+- Back Office: http://localhost:8000/admin
 
-## Code of Conduct
+## Repository
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+https://github.com/meizaluna1805-debug/forstaff
 
-## Security Vulnerabilities
+## Catatan
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+File `.env` asli, akun admin pribadi, vendor, node_modules,
+dan riwayat Git tidak disertakan dalam ZIP penyerahan.
