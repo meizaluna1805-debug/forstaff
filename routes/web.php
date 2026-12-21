@@ -18,7 +18,18 @@ Route::get('/', function () {
 
 Route::view('/tentang-kami', 'pages.about')->name('about');
 
-Route::view('/fitur', 'pages.fitur')->name('features');
+Route::get('/fitur', function () {
+    $mainFeaturesFromDb = \App\Models\Feature::query()
+        ->where('type', 'main')
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.fitur', [
+        'mainFeaturesFromDb' => $mainFeaturesFromDb,
+    ]);
+})->name('features');
 
 Route::view('/harga', 'pages.harga')->name('pricing');
 
