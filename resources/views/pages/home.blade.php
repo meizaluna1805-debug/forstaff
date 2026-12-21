@@ -62,61 +62,7 @@
 </section>
 
 {{-- Statistik --}}
-    <section class="fs-home-stats" aria-label="Statistik Forstaff">
-        <div class="fs-home-container">
-            <div class="fs-home-stats-box">
-
-                <div class="fs-home-stat-item">
-                    <div class="fs-home-stat-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-                            <path d="M5 28V11l11-6 11 6v17"/>
-                            <path d="M10 28v-8h12v8"/>
-                            <path d="M11 14h3M18 14h3"/>
-                        </svg>
-                    </div>
-
-                    <div class="fs-home-stat-content">
-                        <strong>500+</strong>
-                        <span>Perusahaan</span>
-                        <p>Menggunakan Forstaff</p>
-                    </div>
-                </div>
-
-                <div class="fs-home-stat-item">
-                    <div class="fs-home-stat-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-                            <circle cx="12" cy="11" r="5"/>
-                            <circle cx="23" cy="12" r="4"/>
-                            <path d="M3 27c0-5 4-8 9-8s9 3 9 8"/>
-                            <path d="M20 20c5 0 8 3 8 7"/>
-                        </svg>
-                    </div>
-
-                    <div class="fs-home-stat-content">
-                        <strong>50,000+</strong>
-                        <span>Karyawan</span>
-                        <p>Terkelola melalui Forstaff</p>
-                    </div>
-                </div>
-
-                <div class="fs-home-stat-item">
-                    <div class="fs-home-stat-icon" aria-hidden="true">
-                        <svg viewBox="0 0 32 32">
-                            <circle cx="16" cy="16" r="12"/>
-                            <path d="M10 15l4 4 8-9"/>
-                        </svg>
-                    </div>
-
-                    <div class="fs-home-stat-content">
-                        <strong>99%</strong>
-                        <span>Tingkat Kepuasan</span>
-                        <p>Pelanggan Forstaff</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-</section>
+<x-home-statistics />
 
    {{-- Solusi --}}
 @if ($hrSolutions->isNotEmpty())
