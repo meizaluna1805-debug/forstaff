@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\ClientLogo;
 use App\Models\HrSolution;
+use App\Models\Feature;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama
@@ -11,15 +13,22 @@ Route::get('/', function () {
         ->orderBy('id')
         ->get();
 
+    $clientLogos = ClientLogo::query()
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
     return view('pages.home', [
         'hrSolutions' => $hrSolutions,
+        'clientLogos' => $clientLogos,
     ]);
 })->name('home');
 
 Route::view('/tentang-kami', 'pages.about')->name('about');
 
 Route::get('/fitur', function () {
-    $mainFeaturesFromDb = \App\Models\Feature::query()
+    $mainFeaturesFromDb = Feature::query()
         ->where('type', 'main')
         ->where('is_active', true)
         ->orderBy('sort_order')
@@ -45,7 +54,7 @@ Route::get('/blog/{slug}', function ($slug) {
     return view('pages.blog-detail', compact('slug'));
 })->name('blog.show');
 
-// Tampilan autentikasi
+// Autentikasi
 Route::view('/register', 'pages.auth.register')->name('register');
 
 Route::view('/login', 'pages.auth.login')->name('login');

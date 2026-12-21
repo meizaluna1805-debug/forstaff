@@ -149,74 +149,14 @@
                     </button>
 
                     <div class="fs-client-track">
-
-                        {{-- Compact / simbol — mengikuti skala RED GROUP --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/BALI-DISTRICT.webp') }}"
-                            alt="Bali District">
-
-                        {{-- Logo + tulisan — mengikuti skala RUMAH SUNAT --}}
-                        <img class="fs-client-logo fs-client-logo--text"
-                            src="{{ asset('images/clients/BERCUT.webp') }}"
-                            alt="Bercut">
-
-                        {{-- Compact --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/CHUYU.webp') }}"
-                            alt="Chuyu">
-
-                        {{-- Compact --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/GETUP.webp') }}"
-                            alt="Getup">
-
-                        {{-- Logo + tulisan --}}
-                        <img class="fs-client-logo fs-client-logo--text"
-                            src="{{ asset('images/clients/LINGKAR-MEDIKA.webp') }}"
-                            alt="Lingkar Medika">
-
-                        {{-- Compact --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/LPD.webp') }}"
-                            alt="LPD">
-
-                        {{-- Compact --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/MY-KIND.webp') }}"
-                            alt="My Kind">
-
-                        {{-- Logo + tulisan --}}
-                        <img class="fs-client-logo fs-client-logo--text fs-client-logo--oris"
-                            src="{{ asset('images/clients/ORIS-CAKE.webp') }}"
-                            alt="Oris Cake">
-
-                        {{-- Compact / PATOKAN --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/RED-GROUP.webp') }}"
-                            alt="Red Group">
-
-                        {{-- Logo + tulisan / PATOKAN --}}
-                        <img class="fs-client-logo fs-client-logo--text"
-                            src="{{ asset('images/clients/RUMAH_SUNAT.webp') }}"
-                            alt="Rumah Sunat Bali">
-
-                        {{-- Compact — sesuai instruksi, ikut RED GROUP --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/TREEHUB.webp') }}"
-                            alt="Treehub Social Space">
-
-                        {{-- Compact --}}
-                        <img class="fs-client-logo fs-client-logo--compact"
-                            src="{{ asset('images/clients/UNIVLOX.webp') }}"
-                            alt="Univlox">
-
-                        {{-- Logo + tulisan --}}
-                        <img class="fs-client-logo fs-client-logo--text"
-                            src="{{ asset('images/clients/VIFA-HOLIDAY.webp') }}"
-                            alt="Vifa Holiday">
-
+                        @foreach ($clientLogos as $logo)
+                            <img
+                                class="fs-client-logo {{ in_array($logo->name, ['Bali District', 'Chuyu', 'Getup', 'LPD', 'My Kind', 'Red Group', 'Treehub Social Space', 'Univlox'], true) ? 'fs-client-logo--compact' : 'fs-client-logo--text' }} {{ $logo->name === 'Oris Cake' ? 'fs-client-logo--oris' : '' }}"
+                                src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($logo->logo_path) }}"
+                                alt="{{ $logo->name }}"
+                            >
+                        @endforeach
                     </div>
-
                     <button type="button" class="fs-client-arrow right" aria-label="Logo berikutnya">
                         ›
                     </button>
